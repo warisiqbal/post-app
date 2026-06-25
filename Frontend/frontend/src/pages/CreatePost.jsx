@@ -1,0 +1,15 @@
+const CreatePost = () => {
+  return (
+    <section className="create-post">
+      <h1> Create Post </h1>
+
+      <form>
+        <input type="file" name="image" accept="image/*" />
+        <input type="text" name="caption" placeholder="Enter a caption..." />
+        <button type="submit">Submit</button>
+      </form>
+    </section>
+  );
+};
+
+export default CreatePost;
