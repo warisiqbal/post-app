@@ -1,14 +1,14 @@
-import  { useState } from "react";
+import  { useEffect, useState } from "react";
+import axios from "axios";
 
 const Feed = () => {
-  const [posts, setPosts] = useState([
-    {
-      _id: 1,
-      image:
-        "https://ik.imagekit.io/va2h3pdgf/image_-u6G-GMrl.jpg",
-      caption: "This is a sample caption for the post.",
-    }
-  ]);
+  const [posts, setPosts] = useState([]);
+
+  useEffect(()=>{
+      axios.get("http://localhost:3000/posts").then((res)=>{
+        setPosts(res.data.posts);
+      })
+  },[])
   console.log(posts)
   return (
     <section className="feed">
